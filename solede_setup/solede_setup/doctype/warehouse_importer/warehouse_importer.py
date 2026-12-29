@@ -63,6 +63,7 @@ def get_warehouses(doctype: str, parent: str, is_root: bool = False,
 @frappe.whitelist()
 def import_warehouses(file_name: str, company: str) -> dict:
     """Main import function."""
+    frappe.only_for("System Manager")
     delete_nested_set_items(DOCTYPE, company=company)
 
     data = read_file_data(file_name)

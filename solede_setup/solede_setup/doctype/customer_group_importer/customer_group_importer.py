@@ -63,6 +63,7 @@ def get_customer_groups(doctype: str, parent: str, is_root: bool = False,
 @frappe.whitelist()
 def import_customer_groups(file_name: str) -> dict:
     """Main import function."""
+    frappe.only_for("System Manager")
     delete_nested_set_items(DOCTYPE)
 
     data = read_file_data(file_name)

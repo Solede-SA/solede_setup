@@ -104,6 +104,7 @@ def cleanup_all_data(company: str) -> dict:
     Returns:
         dict con risultato e conteggi
     """
+    frappe.only_for("System Manager")
     if not company:
         frappe.throw(_("Please select a Company"))
 
@@ -220,6 +221,7 @@ def cleanup_global_data() -> dict:
     Returns:
         dict con risultato e conteggi
     """
+    frappe.only_for("System Manager")
     results = {"deleted": {}}
 
     # Helper per eliminare NestedSet in ordine corretto

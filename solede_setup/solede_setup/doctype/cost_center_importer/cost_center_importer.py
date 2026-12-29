@@ -77,6 +77,7 @@ def get_cost_centers(doctype: str, parent: str, is_root: bool = False,
 @frappe.whitelist()
 def import_cost_centers(file_name: str, company: str, force_delete_gl_entries: int = 0) -> dict:
     """Main import function."""
+    frappe.only_for("System Manager")
     force_delete_gl_entries = cint(force_delete_gl_entries)
 
     # Check for GL entries with cost centers

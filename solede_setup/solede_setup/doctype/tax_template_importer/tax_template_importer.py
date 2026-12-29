@@ -133,6 +133,7 @@ def _group_rows_by_template(data: list) -> list:
 @frappe.whitelist()
 def import_tax_templates(file_name: str, company: str) -> dict:
     """Main import function."""
+    frappe.only_for("System Manager")
     # Delete existing tax templates for this company
     _delete_existing_templates(company)
 

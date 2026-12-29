@@ -71,6 +71,7 @@ def get_preview_data(file_name: str = None, for_validate: int = 0) -> list | dic
 @frappe.whitelist()
 def import_payment_terms(file_name: str) -> dict:
     """Main import function."""
+    frappe.only_for("System Manager")
     # Delete existing payment terms
     existing = frappe.get_all("Payment Term", pluck="name")
     for name in existing:
@@ -139,6 +140,7 @@ def create_templates_from_terms() -> dict:
     For each Payment Term, creates a Payment Terms Template with the same name
     and a single row referencing that Payment Term.
     """
+    frappe.only_for("System Manager")
     # Delete existing Payment Terms Templates
     existing_templates = frappe.get_all("Payment Terms Template", pluck="name")
     for name in existing_templates:

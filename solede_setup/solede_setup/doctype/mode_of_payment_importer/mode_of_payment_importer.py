@@ -58,6 +58,7 @@ def get_preview_data(file_name: str = None, for_validate: int = 0) -> list | dic
 @frappe.whitelist()
 def import_modes_of_payment(file_name: str) -> dict:
     """Main import function."""
+    frappe.only_for("System Manager")
     # Delete existing modes of payment
     existing = frappe.get_all("Mode of Payment", pluck="name")
     for name in existing:

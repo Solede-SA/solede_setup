@@ -71,6 +71,7 @@ def get_preview_data(file_name: str = None, for_validate: int = 0) -> list | dic
 @frappe.whitelist()
 def import_countries(file_name: str) -> dict:
     """Delete all countries and import from file."""
+    frappe.only_for("System Manager")
     data = read_file_data(file_name)
     validate_columns(data, EXPECTED_COLUMNS, COLUMNS)
 
