@@ -7,7 +7,7 @@ Endpoints per il frontend (Setup Wizard, ecc.)
 import frappe
 
 
-@frappe.whitelist(allow_guest=True)
+@frappe.whitelist()
 def get_active_setup_profile():
     """
     Ritorna il Setup Profile attivo, se presente.
